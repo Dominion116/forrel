@@ -7,6 +7,8 @@ import { useAccount, useDisconnect, useSwitchChain } from "wagmi";
 
 import { CHAIN_MODE } from "@/lib/config";
 
+import { isRestoring, isRestoringOnServer, subscribeRestoring } from "./reconnect";
+
 import {
   getMockWallet,
   getServerMockWallet,
@@ -18,6 +20,8 @@ import {
 export interface WalletView {
   mode: "mock" | "live";
   status: "disconnected" | "connected";
+  /** Restoring the previous session after a page load (live mode). Not connected yet. */
+  reconnecting: boolean;
   address: Hex | null;
   chainId: number | null;
   onDiana: boolean;
@@ -34,6 +38,7 @@ export interface WalletView {
 export function useWallet(): WalletView {
   const mock = useSyncExternalStore(subscribeMockWallet, getMockWallet, getServerMockWallet);
   const account = useAccount();
+  const restoring = useSyncExternalStore(subscribeRestoring, isRestoring, isRestoringOnServer);
   const { disconnect } = useDisconnect();
   const { switchChain } = useSwitchChain();
   const { openConnectModal } = useConnectModal();
@@ -42,6 +47,7 @@ export function useWallet(): WalletView {
     return {
       mode: "mock",
       status: mock.connected ? "connected" : "disconnected",
+      reconnecting: false,
       address: mock.connected ? mock.address : null,
       chainId: mock.connected ? mock.chainId : null,
       onDiana: mock.chainId === DIANA_CHAIN_ID,
@@ -55,6 +61,9 @@ export function useWallet(): WalletView {
   return {
     mode: "live",
     status: account.isConnected ? "connected" : "disconnected",
+    reconnecting:
+      !account.isConnected &&
+      (restoring || account.status === "reconnecting" || account.status === "connecting"),
     address: (account.address as Hex | undefined) ?? null,
     chainId: account.chainId ?? null,
     onDiana: account.chainId === DIANA_CHAIN_ID,

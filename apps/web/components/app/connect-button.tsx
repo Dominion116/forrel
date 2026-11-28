@@ -27,6 +27,14 @@ export function ConnectButton({ className }: { className?: string }) {
   const w = useWallet();
   const { state, copy } = useCopy();
 
+  if (w.reconnecting) {
+    return (
+      <Button variant="outline" size="sm" disabled className={className}>
+        Reconnecting…
+      </Button>
+    );
+  }
+
   if (w.status === "disconnected") {
     return (
       <Button variant="outline-brand" size="sm" onClick={w.connect} className={className}>
