@@ -4,6 +4,7 @@ import { Geist, IBM_Plex_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { MotionObserver } from "@/components/motion/motion-observer";
+import { SITE_URL } from "@/lib/site";
 import { Providers } from "@/lib/wallet/providers";
 import "./globals.css";
 
@@ -20,11 +21,6 @@ const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
 });
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
 
 const description =
   "Post-quantum release and firmware signing log on QoreChain. Every release is signed with ML-DSA-87 and checked on-chain. Drop any file to see if it's genuine.";

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowList } from "@/components/ui/list";
 import { Callout } from "@/components/ui/notice";
 import { Container, TextLink } from "@/components/ui/typography";
-import { GITHUB_URL } from "@/lib/config";
+import { GITHUB_URL, ISSUES_URL } from "@/lib/config";
 
 export const metadata = {
   title: "Privacy Policy — Forrel",
@@ -18,7 +18,14 @@ export const metadata = {
 export default function PrivacyPage() {
   return (
     <div id="top" className="flex min-h-screen flex-col bg-background">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-brand focus:px-3 focus:py-2 focus:text-on-brand"
+      >
+        Skip to content
+      </a>
       <SiteHeader />
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
 
       <PageHeader
         eyebrow="Privacy"
@@ -107,8 +114,17 @@ export default function PrivacyPage() {
             </TextLink>
             . Also see our <TextLink href="/terms">Terms of Service</TextLink>.
           </p>
+          <p className="max-w-2xl text-body text-muted-foreground">
+            Questions or requests about this policy: open an issue on{" "}
+            <TextLink href={ISSUES_URL} external>
+              GitHub Issues
+            </TextLink>
+            . We don&apos;t run a mailbox; issues are public, so please don&apos;t post secrets or keys there.
+          </p>
         </Panel>
       </Container>
+
+      </main>
 
       <SiteFooter />
     </div>

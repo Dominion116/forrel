@@ -4,8 +4,10 @@ import Link from "next/link";
 import { HashDisplay } from "@/components/ui/hash-display";
 import { Container, TextLink } from "@/components/ui/typography";
 
-const REGISTRY = process.env.NEXT_PUBLIC_REGISTRY_ADDRESS?.trim() || null;
-const GITHUB = "https://github.com/Dominion116/forrel";
+import { DEPLOYED_REGISTRY, GITHUB_URL, ISSUES_URL } from "@/lib/config";
+
+const REGISTRY = DEPLOYED_REGISTRY;
+const GITHUB = GITHUB_URL;
 
 /** Illustration captions, numbered like the sample's artwork credits. */
 export const FIGURE_NOTES = [
@@ -17,7 +19,7 @@ export const FIGURE_NOTES = [
 /** Footer: resources, the registry address, and a thin bottom bar. */
 export function SiteFooter() {
   return (
-    <footer className="border-t border-hairline bg-surface">
+    <footer id="site-footer" className="border-t border-hairline bg-surface">
       <Container className="grid gap-12 py-16 md:grid-cols-2">
         <div className="flex flex-col gap-5">
           <p className="text-eyebrow text-muted-foreground">Resources</p>
@@ -37,6 +39,11 @@ export function SiteFooter() {
               </TextLink>
             </li>
             <li>
+              <TextLink href={ISSUES_URL} external>
+                Contact &amp; support (GitHub Issues)
+              </TextLink>
+            </li>
+            <li>
               <TextLink href={DIANA_EXPLORER_URL} external>
                 Diana explorer
               </TextLink>
@@ -46,19 +53,12 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-5">
           <p className="text-eyebrow text-muted-foreground">Registry</p>
-          {REGISTRY ? (
-            <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3">
               <HashDisplay value={REGISTRY} label="registry address" />
               <TextLink href={`${DIANA_EXPLORER_URL}/address/${REGISTRY}`} external>
                 View the contract
               </TextLink>
             </div>
-          ) : (
-            <p className="text-body-sm text-muted-foreground">
-              ForrelRegistry is not deployed yet. Its address will appear here once it is live on
-              Diana. Until then the numbers on this page come from demo data.
-            </p>
-          )}
           <p className="text-body-sm text-muted-foreground">Diana testnet · chain 9800</p>
         </div>
       </Container>

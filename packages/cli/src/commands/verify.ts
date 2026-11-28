@@ -138,6 +138,17 @@ export async function runVerify(file: string, opts: VerifyOptions): Promise<numb
       ...(i === 0 && rechecked !== undefined ? { rechecked } : {}),
     }));
 
+    // The same bytes under more than one project: report every match (like the web app's
+    // "Multiple matches"). The exit code still follows the newest match: 0 live, 2 revoked.
+    if (new Set(filtered.map((r) => r.slug)).size > 1) {
+      return emitResult(opts.json, {
+        verdict: "multiple",
+        exitCode: latest.rel.revoked ? 2 : 0,
+        artifactHash,
+        matches,
+      });
+    }
+
     if (latest.rel.revoked) {
       return emitResult(opts.json, {
         verdict: "revoked",
@@ -168,7 +179,7 @@ export async function runVerify(file: string, opts: VerifyOptions): Promise<numb
 function emitResult(
   asJson: boolean | undefined,
   payload: {
-    verdict: "verified" | "unknown" | "revoked" | "error";
+    verdict: "verified" | "multiple" | "unknown" | "revoked" | "error";
     exitCode: number;
     artifactHash: Hex;
     error?: string;
@@ -188,6 +199,13 @@ function emitResult(
     if (payload.matches.length > 1) {
       console.log(`  note:         ${payload.matches.length} total matching releases on-chain`);
     }
+  } else if (payload.verdict === "multiple") {
+    console.log(`MULTIPLE: published ${payload.matches.length} times across projects. Check the one you expected:`);
+    for (const m of payload.matches) {
+      console.log(`  ${m.revoked ? "REVOKED " : "VERIFIED"}  ${m.slug} v${m.version}${m.revoked ? ` (${m.revokeReason ?? "unspecified"})` : ""}`);
+    }
+    console.log(`  artifactHash: ${payload.artifactHash}`);
+    console.log("  tip:          pass --project <slug> to check one project");
   } else if (payload.verdict === "revoked") {
     const m = payload.matches[0]!;
     console.error(`REVOKED: ${m.slug} v${m.version} (${m.revokeReason ?? "unspecified"})`);

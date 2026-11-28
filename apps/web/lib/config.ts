@@ -1,4 +1,4 @@
-import { DIANA_CHAIN_ID, DIANA_EXPLORER_URL, type Hex } from "@forrel/core";
+import { DIANA_CHAIN_ID, DIANA_DEPLOYMENT, DIANA_EXPLORER_URL, type Hex } from "@forrel/core";
 
 import { MOCK_REGISTRY } from "@/lib/chain/fixtures";
 
@@ -6,15 +6,18 @@ import { MOCK_REGISTRY } from "@/lib/chain/fixtures";
 
 export const CHAIN_MODE: "mock" | "live" = process.env.NEXT_PUBLIC_CHAIN_MODE === "live" ? "live" : "mock";
 
-/** Deployed registry, or `null` before Phase 3 deploys it. */
-export const DEPLOYED_REGISTRY: Hex | null =
-  (process.env.NEXT_PUBLIC_REGISTRY_ADDRESS?.trim() as Hex | undefined) || null;
+/** The deployed registry: NEXT_PUBLIC_REGISTRY_ADDRESS, else the known Diana deployment. */
+export const DEPLOYED_REGISTRY: Hex =
+  (process.env.NEXT_PUBLIC_REGISTRY_ADDRESS?.trim() as Hex | undefined) || DIANA_DEPLOYMENT.registry;
 
-/** Block the registry was deployed at (deployments/diana.json `deployedAtBlock`); optional. */
-export const REGISTRY_DEPLOY_BLOCK: bigint | null = (() => {
+/** Block the registry was deployed at; enables tx links from event logs. */
+export const REGISTRY_DEPLOY_BLOCK: bigint = (() => {
   const raw = process.env.NEXT_PUBLIC_REGISTRY_DEPLOY_BLOCK?.trim();
-  return raw && /^\d+$/.test(raw) ? BigInt(raw) : null;
+  return raw && /^\d+$/.test(raw) ? BigInt(raw) : DIANA_DEPLOYMENT.deployedAtBlock;
 })();
+
+/** Where people report problems or get in touch. */
+export const ISSUES_URL = "https://github.com/Dominion116/forrel/issues";
 
 /**
  * The registry address bound into every signed message.

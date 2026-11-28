@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowList } from "@/components/ui/list";
 import { Callout } from "@/components/ui/notice";
 import { Container, TextLink } from "@/components/ui/typography";
-import { GITHUB_URL } from "@/lib/config";
+import { GITHUB_URL, ISSUES_URL } from "@/lib/config";
 
 export const metadata = {
   title: "Terms of Service — Forrel",
@@ -18,7 +18,14 @@ export const metadata = {
 export default function TermsPage() {
   return (
     <div id="top" className="flex min-h-screen flex-col bg-background">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-brand focus:px-3 focus:py-2 focus:text-on-brand"
+      >
+        Skip to content
+      </a>
       <SiteHeader />
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
 
       <PageHeader
         eyebrow="Terms of Service"
@@ -90,8 +97,17 @@ export default function TermsPage() {
             . Review our <TextLink href="/privacy">Privacy Policy</TextLink> and{" "}
             <TextLink href="/docs">Documentation</TextLink> for technical details.
           </p>
+          <p className="max-w-2xl text-body text-muted-foreground">
+            Contact: open an issue on{" "}
+            <TextLink href={ISSUES_URL} external>
+              GitHub Issues
+            </TextLink>
+            . Issues are public, so never post keys, keyfiles or passphrases there.
+          </p>
         </Panel>
       </Container>
+
+      </main>
 
       <SiteFooter />
     </div>

@@ -15,7 +15,10 @@ const program = new Command();
 program
   .name("forrel")
   .description("Post-quantum release and firmware signing log CLI for QoreChain")
-  .version("0.1.0");
+  .version("0.1.0")
+  // Program options are only read before the subcommand, so `sign … --version 2.4.1` reaches
+  // the subcommand instead of printing the CLI version and exiting.
+  .enablePositionalOptions();
 
 program
   .command("info")

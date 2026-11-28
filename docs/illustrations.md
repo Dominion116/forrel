@@ -139,3 +139,11 @@ extra fingers, deformed hands.
 2. Run `npm run dev` and open `/`.
 3. If the figure looks too dense or washed out, adjust its `gamma` prop on `<DitherFigure>`
    (above 1 gives fewer dots, below 1 more). For chunkier pixels raise `cell` (default 4).
+
+## Shipped format
+
+The page loads WebP copies, not the source PNGs: the figures are redrawn as a coarse dither
+(4 px cells), so 720–960 px wide is plenty. The four runtime figures went from 2.0 MB of PNG to
+about 61 KB. `og-art.png` stays PNG for the Open Graph card (satori), and `og-art.webp` (760 px)
+is the mobile hero figure. To swap an image, export it at the size above as WebP (quality ~0.8)
+with the same name.

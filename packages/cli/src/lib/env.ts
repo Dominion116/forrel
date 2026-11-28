@@ -3,6 +3,7 @@ import path from "node:path";
 
 import {
   DIANA_CHAIN_ID,
+  DIANA_DEPLOYMENT,
   DIANA_EXPLORER_URL,
   DIANA_RPC_URL,
   RegistryError,
@@ -36,7 +37,8 @@ export function resolveRpcUrl(flag?: string): string {
 
 /**
  * Resolve the deployed ForrelRegistry address from `--registry`, `FORREL_REGISTRY`,
- * or `deployments/diana.json` walking up from the current directory.
+ * `deployments/diana.json` (walking up from the current directory), or finally the known
+ * Diana deployment in @forrel/core.
  */
 export function resolveRegistryAddress(flag?: string): Hex {
   const raw = flag?.trim() || process.env.FORREL_REGISTRY?.trim();
@@ -51,9 +53,11 @@ export function resolveRegistryAddress(flag?: string): Hex {
   for (let i = 0; i < 6; i++) {
     const candidate = path.join(dir, "deployments", "diana.json");
     if (existsSync(candidate)) {
-      const parsed = JSON.parse(readFileSync(candidate, "utf8")) as { address?: string };
-      if (parsed.address && /^0x[0-9a-fA-F]{40}$/.test(parsed.address)) {
-        return parsed.address as Hex;
+      // Deploy.s.sol writes the address under "ForrelRegistry"; accept "address" too.
+      const parsed = JSON.parse(readFileSync(candidate, "utf8")) as { ForrelRegistry?: string; address?: string };
+      const found = parsed.ForrelRegistry ?? parsed.address;
+      if (found && /^0x[0-9a-fA-F]{40}$/.test(found)) {
+        return found as Hex;
       }
     }
     const parent = path.dirname(dir);
@@ -61,9 +65,7 @@ export function resolveRegistryAddress(flag?: string): Hex {
     dir = parent;
   }
 
-  throw new Error(
-    "Registry address not configured. Pass --registry <0x…> or set FORREL_REGISTRY.",
-  );
+  return DIANA_DEPLOYMENT.registry;
 }
 
 export function resolveSubmitterKey(flag?: string): Hex {

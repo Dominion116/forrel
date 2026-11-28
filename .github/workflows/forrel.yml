@@ -1,12 +1,24 @@
-# Example GitHub Action: sign on tag and publish to ForrelRegistry on QoreChain Diana.
-# Configure repository secrets: FORREL_SIGNING_KEYFILE, FORREL_PASSPHRASE, FORREL_SUBMITTER_KEY
-# Configure repository variables: FORREL_REGISTRY, FORREL_PROJECT_SLUG
+# Example GitHub Action: sign a release and publish it to ForrelRegistry on QoreChain Diana.
+#
+# Manual-only here (Actions tab → "Forrel Release" → Run workflow), so pushing tags to this
+# repository never runs it by accident. To adopt it in your own project, copy it and replace the
+# `on:` block with a tag trigger, e.g.:
+#
+#   on:
+#     push:
+#       tags: ["release-v*"]
+#
+# and use `${GITHUB_REF_NAME#release-v}` as the version.
+# Repository secrets: FORREL_SIGNING_KEYFILE, FORREL_PASSPHRASE, FORREL_SUBMITTER_KEY
+# Repository variables: FORREL_REGISTRY (optional; defaults to the Diana deployment), FORREL_PROJECT_SLUG
 name: Forrel Release
 
 on:
-  push:
-    tags:
-      - "release-v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version to sign, e.g. 2.4.1"
+        required: true
 
 jobs:
   sign-and-publish:
@@ -24,7 +36,7 @@ jobs:
       - name: Build release artifact (replace with your build step)
         run: |
           mkdir -p dist
-          echo "forrel-release-${GITHUB_REF_NAME}" > dist/artifact.bin
+          echo "forrel-release-${{ inputs.version }}" > dist/artifact.bin
 
       - name: Write signing keyfile from secret
         run: printf '%s' "$FORREL_SIGNING_KEYFILE" > /tmp/signing.forrel-key.json
@@ -35,7 +47,7 @@ jobs:
         run: |
           npx --workspace=@forrel/cli forrel sign ./dist/artifact.bin \
             --project "$FORREL_PROJECT_SLUG" \
-            --version "${GITHUB_REF_NAME#release-v}" \
+            --version "${{ inputs.version }}" \
             --key /tmp/signing.forrel-key.json \
             --out ./dist/artifact.bin.forrel.json
         env:

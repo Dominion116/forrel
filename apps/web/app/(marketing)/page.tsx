@@ -6,6 +6,7 @@ import { LiveProofSection } from "@/components/landing/live-proof-section";
 import { LiveStrip } from "@/components/landing/live-strip";
 import { SiteFooter, FIGURE_NOTES } from "@/components/landing/site-footer";
 import { SiteHeader } from "@/components/landing/site-header";
+import { StickyMobileCta } from "@/components/landing/sticky-mobile-cta";
 import { StepFigure } from "@/components/landing/step-figure";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
@@ -133,7 +134,7 @@ export default function LandingPage() {
         <section id="top" className="relative overflow-hidden pt-10 pb-16 sm:pt-24 sm:pb-28">
           {/* [1] Two hands reaching toward the headline, as in the sample */}
           <DitherFigure
-            src="/illustrations/hero-hand-left.png"
+            src="/illustrations/hero-hand-left.webp"
             aspect={4 / 3}
             align="left"
             cell={4}
@@ -143,7 +144,7 @@ export default function LandingPage() {
             className="hero-hand-l pointer-events-none absolute top-[16%] -left-[5%] hidden w-[30vw] max-w-[560px] lg:block"
           />
           <DitherFigure
-            src="/illustrations/hero-hand-right.png"
+            src="/illustrations/hero-hand-right.webp"
             aspect={4 / 3}
             align="right"
             cell={4}
@@ -177,7 +178,7 @@ export default function LandingPage() {
                 Q-Day
               </span>
               <DitherFigure
-                src="/illustrations/og-art.png"
+                src="/illustrations/og-art.webp"
                 aspect={1}
                 cell={3}
                 radius={70}
@@ -293,7 +294,7 @@ export default function LandingPage() {
               <figure data-reveal="right" className="flex flex-col gap-4 lg:w-[340px]">
                 {/* [2] The statue crumbles as you scroll past it */}
                 <DitherFigure
-                  src="/illustrations/problem-statue.png"
+                  src="/illustrations/problem-statue.webp"
                   alt="A marble statue of a guardian holding a key, breaking apart into pixels"
                   aspect={3 / 4}
                   effect="crumble"
@@ -584,7 +585,7 @@ export default function LandingPage() {
         </Section>
 
         {/* ---------- Closer on the dot grid ---------- */}
-        <section className="bg-dot-grid border-t border-dashed border-hairline py-24 sm:py-32">
+        <section id="closer" className="bg-dot-grid border-t border-dashed border-hairline py-24 sm:py-32">
           <Container className="grid items-end gap-12 lg:grid-cols-[1fr_auto]">
             <div className="flex flex-col gap-8">
               <h2 className="text-display-xl">
@@ -608,7 +609,7 @@ export default function LandingPage() {
             <figure data-reveal="zoom" className="flex flex-col gap-4 lg:w-[320px]">
               {/* [3] Interactive: the figure scatters around the pointer */}
               <DitherFigure
-                src="/illustrations/closer-figure.png"
+                src="/illustrations/closer-figure.webp"
                 alt="A marble hand holding up a balance scale, drawn in pixels"
                 aspect={4 / 5}
                 cell={4}
@@ -624,6 +625,7 @@ export default function LandingPage() {
         </section>
       </main>
 
+      <StickyMobileCta />
       <SiteFooter />
     </>
   );
