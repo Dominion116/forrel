@@ -23,7 +23,7 @@ import { HashDisplay } from "@/components/ui/hash-display";
 import { ArrowList } from "@/components/ui/list";
 import { Callout } from "@/components/ui/notice";
 import { Container, TextLink } from "@/components/ui/typography";
-import { CHAIN_ID, CHAIN_MODE, GITHUB_URL, REGISTRY_ADDRESS, VECTORS_URL, addressUrl } from "@/lib/config";
+import { CHAIN_ID, CHAIN_MODE, DEPLOYED_REGISTRY, GITHUB_URL, REGISTRY_ADDRESS, VECTORS_URL, addressUrl } from "@/lib/config";
 
 export const metadata = {
   title: "Documentation — Forrel",
@@ -168,6 +168,12 @@ const THREATS: [string, string][] = [
 export default function DocsPage() {
   return (
     <div id="top" className="flex min-h-screen flex-col bg-background">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-brand focus:px-3 focus:py-2 focus:text-on-brand"
+      >
+        Skip to content
+      </a>
       <SiteHeader />
 
       <PageHeader
@@ -227,7 +233,7 @@ export default function DocsPage() {
           </aside>
 
           {/* Center column: full documentation */}
-          <main className="flex min-w-0 flex-col gap-16">
+          <main id="main" tabIndex={-1} className="flex min-w-0 flex-col gap-16 outline-none">
             <section id="overview" className="flex scroll-mt-24 flex-col gap-5">
               <div className="flex items-center gap-3">
                 <Badge variant="brand">01</Badge>
@@ -384,7 +390,7 @@ export default function DocsPage() {
                       <p className="text-body-sm text-muted-foreground">{s.purpose}</p>
                     </div>
                     <div className="overflow-x-auto">
-                      <table className="w-full min-w-[26rem] border-collapse text-left text-body-sm">
+                      <table className="w-full border-collapse text-left text-body-sm [&_td]:break-all [&_th]:break-words">
                         <thead>
                           <tr className="border-y border-dashed border-hairline text-muted-foreground">
                             <th scope="col" className="py-2.5 pr-4 font-normal">#</th>
@@ -494,13 +500,11 @@ export default function DocsPage() {
                   <dd>{CHAIN_MODE}</dd>
                 </div>
               </dl>
-              <HashDisplay value={REGISTRY_ADDRESS} label="registry address" />
+              <HashDisplay value={DEPLOYED_REGISTRY} label="registry address" />
               <div className="flex flex-col gap-1.5 pt-1 text-body-sm">
-                {CHAIN_MODE === "live" && (
-                  <TextLink href={addressUrl(REGISTRY_ADDRESS)} external>
-                    Explorer contract
-                  </TextLink>
-                )}
+                <TextLink href={addressUrl(DEPLOYED_REGISTRY)} external>
+                  ForrelRegistry on the explorer
+                </TextLink>
                 <TextLink href={VECTORS_URL} external>
                   Test vectors
                 </TextLink>

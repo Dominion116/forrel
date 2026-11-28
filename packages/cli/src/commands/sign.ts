@@ -109,7 +109,7 @@ export async function runSign(file: string, opts: SignOptions): Promise<void> {
     };
 
     const outPath = opts.out ?? `${file}.forrel.json`;
-    await writeJsonFile(outPath, bundle, { force: opts.force ?? true });
+    await writeJsonFile(outPath, bundle, { force: opts.force });
 
     if (opts.json) {
       console.log(JSON.stringify({ out: outPath, bundle }, null, 2));

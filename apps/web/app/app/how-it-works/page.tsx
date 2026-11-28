@@ -92,7 +92,7 @@ export default function HowItWorksPage() {
                   <p className="text-body-sm text-muted-foreground">{s.purpose}</p>
                 </div>
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[28rem] border-collapse text-left text-body-sm">
+                  <table className="w-full border-collapse text-left text-body-sm [&_td]:break-all [&_th]:break-words">
                     <thead>
                       <tr className="border-y border-dashed border-hairline text-muted-foreground">
                         <th scope="col" className="py-3 pr-4 font-normal">#</th>

@@ -11,6 +11,19 @@ Forrel lets software and firmware maintainers publish a record of each release: 
 
 ---
 
+## Live deployment
+
+| | |
+|---|---|
+| Web app | https://forrelonq.vercel.app |
+| ForrelRegistry (Diana, chain 9800) | [`0xd438B0A22F2404C8f10c1dbBBA6cA56B391E997d`](https://explorer-testnet.qore.host/address/0xd438B0A22F2404C8f10c1dbBBA6cA56B391E997d) |
+| Deployed at block | 10,921,807 ([`deployments/diana.json`](./deployments/diana.json)) |
+| On-chain gate | Signatures from `@forrel/core` verify through the real `pqcVerify` on Diana: [docs/message-spec.md](./docs/message-spec.md) |
+
+The CLI and the live web app default to this registry, so `forrel verify` needs no configuration.
+
+---
+
 ## Features
 
 - ✅ **Wallet-free verification** — Drop any file in the browser (stream-hashed locally in a Web Worker) or run `forrel verify` via read-only `eth_call`.
@@ -110,13 +123,12 @@ npx --workspace=@forrel/cli forrel sign ./dist/firmware.bin \
   --seq 1
 
 # Online CI runner: publish bundle and verify
-export FORREL_REGISTRY="0x..."
 export FORREL_SUBMITTER_KEY="0x..."
 npx --workspace=@forrel/cli forrel publish ./dist/firmware.bin.forrel.json
 npx --workspace=@forrel/cli forrel verify ./dist/firmware.bin --project acme-router
 ```
 
-See [.github/workflows/forrel.yml](./.github/workflows/forrel.yml) for a tag-triggered GitHub Actions workflow example.
+See [.github/workflows/forrel.yml](./.github/workflows/forrel.yml) for a GitHub Actions example (manual here; switch it to a tag trigger in your own repo).
 
 ---
 
@@ -129,8 +141,9 @@ Copy `apps/web/.env.example` to `apps/web/.env.local`:
 | Variable | Description | Default |
 |---|---|---|
 | `NEXT_PUBLIC_CHAIN_MODE` | `mock` (deterministic fixtures) or `live` (QoreChain Diana) | `mock` |
-| `NEXT_PUBLIC_REGISTRY_ADDRESS` | Deployed `ForrelRegistry` address (required when `live`) | — |
-| `NEXT_PUBLIC_REGISTRY_DEPLOY_BLOCK` | Optional deploy block for best-effort tx hash links | — |
+| `NEXT_PUBLIC_REGISTRY_ADDRESS` | Override the `ForrelRegistry` address | the Diana deployment |
+| `NEXT_PUBLIC_REGISTRY_DEPLOY_BLOCK` | Override the deploy block used for best-effort tx links | `10921807` |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata, robots and sitemap | Vercel production domain |
 | `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | Optional WalletConnect ID (not needed for QoreX) | — |
 
 ### CLI Environment Variables
@@ -138,7 +151,7 @@ Copy `apps/web/.env.example` to `apps/web/.env.local`:
 | Variable | Description | Required |
 |---|---|---|
 | `FORREL_RPC` | QoreChain Diana JSON-RPC URL (`https://evm-testnet.qore.host`) | No |
-| `FORREL_REGISTRY` | Deployed `ForrelRegistry` address (or auto-read from `deployments/diana.json`) | Online / Sign |
+| `FORREL_REGISTRY` | `ForrelRegistry` address. Optional: defaults to `deployments/diana.json`, then the Diana deployment above | Online / Sign |
 | `FORREL_SUBMITTER_KEY` | `0x`-prefixed secp256k1 key with an open Diana EVM window | Write commands |
 | `FORREL_PASSPHRASE` | Keyfile passphrase for non-interactive CI (prompts if omitted) | No |
 
@@ -198,6 +211,12 @@ npm run format
 ```
 
 > Note: Per workspace rules in [AGENTS.md](./AGENTS.md), web lint, JS tests, and production Next.js builds run on Vercel CI rather than locally.
+
+---
+
+## Contact
+
+Questions, bugs and requests go to [GitHub Issues](https://github.com/Dominion116/forrel/issues). Issues are public: never post keys, keyfiles or passphrases.
 
 ---
 

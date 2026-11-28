@@ -12,7 +12,7 @@ export function MessageFieldTable({ message, showRaw = true }: { message: Encode
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[36rem] border-collapse text-left text-body-sm">
+        <table className="w-full border-collapse text-left text-body-sm">
           <caption className="sr-only">Signed message fields</caption>
           <thead>
             <tr className="border-y border-dashed border-hairline text-muted-foreground">

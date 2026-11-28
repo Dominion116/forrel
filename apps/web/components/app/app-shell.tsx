@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { HashDisplay } from "@/components/ui/hash-display";
 import { Container, TextLink } from "@/components/ui/typography";
-import { CHAIN_MODE, DEPLOYED_REGISTRY, GITHUB_URL, REGISTRY_ADDRESS, addressUrl } from "@/lib/config";
+import { CHAIN_MODE, DEPLOYED_REGISTRY, GITHUB_URL, ISSUES_URL, REGISTRY_ADDRESS, addressUrl } from "@/lib/config";
 
 import { ConnectButton, NetworkBadge } from "./connect-button";
 import { AppNavLinks } from "./app-nav";
@@ -61,22 +61,22 @@ export function AppFooter() {
       <Container className="grid gap-8 py-10 md:grid-cols-[1.4fr_1fr]">
         <div className="flex min-w-0 flex-col gap-3">
           <p className="text-eyebrow text-muted-foreground">Registry</p>
-          {DEPLOYED_REGISTRY || CHAIN_MODE === "mock" ? (
-            <div className="flex flex-col gap-2">
-              <HashDisplay value={REGISTRY_ADDRESS} label="registry address" full />
-              {CHAIN_MODE === "mock" ? (
-                <p className="text-body-sm text-muted-foreground">
-                  Demo registry. The contract is not deployed yet, so everything here is mock data.
-                </p>
-              ) : (
-                <TextLink href={addressUrl(REGISTRY_ADDRESS)} external>
-                  View on the explorer
-                </TextLink>
-              )}
-            </div>
-          ) : (
-            <p className="text-body-sm text-muted-foreground">Not deployed yet.</p>
-          )}
+          <div className="flex flex-col gap-2">
+            <HashDisplay value={REGISTRY_ADDRESS} label="registry address" full />
+            {CHAIN_MODE === "mock" ? (
+              <p className="text-body-sm text-muted-foreground">
+                Demo mode: this app shows mock data. The live registry is{" "}
+                <a href={addressUrl(DEPLOYED_REGISTRY)} target="_blank" rel="noreferrer" className="underline hover:text-foreground">
+                  {DEPLOYED_REGISTRY.slice(0, 10)}…
+                </a>
+                .
+              </p>
+            ) : (
+              <TextLink href={addressUrl(REGISTRY_ADDRESS)} external>
+                View on the explorer
+              </TextLink>
+            )}
+          </div>
         </div>
         <div className="flex flex-col gap-3">
           <p className="text-eyebrow text-muted-foreground">Links</p>
@@ -96,6 +96,11 @@ export function AppFooter() {
             <li>
               <TextLink href={GITHUB_URL} external>
                 Source on GitHub
+              </TextLink>
+            </li>
+            <li>
+              <TextLink href={ISSUES_URL} external>
+                Contact &amp; support
               </TextLink>
             </li>
             <li>

@@ -40,7 +40,7 @@ export function DitherFigure({
   tone = "ink",
   className,
 }: {
-  /** Path under /public, e.g. "/illustrations/hero-hand-left.png". */
+  /** Path under /public, e.g. "/illustrations/hero-hand-left.webp". */
   src: string;
   /** Empty string marks the figure as decorative. */
   alt?: string;

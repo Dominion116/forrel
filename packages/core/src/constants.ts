@@ -38,3 +38,12 @@ export const REVOKE_REASONS: Record<RevokeReasonCode, string> = {
   2: "Critical bug",
   3: "Superseded",
 };
+
+/**
+ * The live ForrelRegistry on Diana (deployments/diana.json). Used as the default when no
+ * registry is configured, so `npx forrel verify` and the live web app work out of the box.
+ */
+export const DIANA_DEPLOYMENT = {
+  registry: "0xd438B0A22F2404C8f10c1dbBBA6cA56B391E997d" as Hex,
+  deployedAtBlock: 10921807n,
+} as const;

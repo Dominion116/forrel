@@ -39,7 +39,7 @@ function createLiveClient(registry: Hex): LiveChainClient {
     getWalletClient: connectedWallet,
     // The REST API sends no CORS headers: the browser goes through next.config's /lcd-testnet proxy.
     rest: isBrowser ? "/lcd-testnet" : "https://api-testnet.qore.host",
-    deployBlock: REGISTRY_DEPLOY_BLOCK ?? undefined,
+    deployBlock: REGISTRY_DEPLOY_BLOCK,
   });
 }
 
@@ -49,11 +49,6 @@ let cachedClient: ChainClient | null = null;
 export function getChainClient(): ChainClient {
   if (cachedClient) return cachedClient;
   if (CHAIN_MODE === "live") {
-    if (!DEPLOYED_REGISTRY) {
-      throw new Error(
-        "NEXT_PUBLIC_CHAIN_MODE=live needs NEXT_PUBLIC_REGISTRY_ADDRESS (see deployments/diana.json).",
-      );
-    }
     cachedClient = createLiveClient(DEPLOYED_REGISTRY);
   } else {
     cachedClient = new MockChainClient();
