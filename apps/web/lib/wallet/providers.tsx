@@ -5,10 +5,19 @@ import "@rainbow-me/rainbowkit/styles.css";
 import { RainbowKitProvider, darkTheme, lightTheme } from "@rainbow-me/rainbowkit";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider, useTheme } from "next-themes";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { WagmiProvider } from "wagmi";
 
+import { restoreWalletSession } from "./reconnect";
 import { qorechainTestnet, wagmiConfig } from "./wagmi";
+
+/** Retry the QoreX session restore if the extension injected after wagmi's first attempt. */
+function WalletSessionRestore() {
+  useEffect(() => {
+    void restoreWalletSession();
+  }, []);
+  return null;
+}
 
 function RainbowKitThemed({ children }: { children: ReactNode }) {
   const { resolvedTheme } = useTheme();
@@ -42,6 +51,7 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
       <WagmiProvider config={wagmiConfig}>
+        <WalletSessionRestore />
         <QueryClientProvider client={queryClient}>
           <RainbowKitThemed>{children}</RainbowKitThemed>
         </QueryClientProvider>
