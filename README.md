@@ -220,6 +220,30 @@ Questions, bugs and requests go to [GitHub Issues](https://github.com/Dominion11
 
 ---
 
+## Testing Guide (Judges & Reviewers)
+
+Live deployment: **https://forrelonq.vercel.app** (connected to `ForrelRegistry` on QoreChain Diana, Chain ID `9800`, at [`deployments/diana.json`](deployments/diana.json)).
+
+### 1. Read-Only Verification (No Wallet or EVM Window Required)
+
+1. Open **`/app`** on the live site to browse registered projects, releases, key rotations, and revocations directly from QoreChain Diana.
+2. Open **`/app/verify`**, select a project/release (or upload an artifact), and verify its SHA3-256 fingerprint and ML-DSA-87 signature on-chain.
+3. All read and verification paths work without connecting a wallet or opening an EVM window.
+
+### 2. Full On-Chain Write Flow (Requires QoreX Wallet + EVM Window)
+
+Because QoreChain blocks classical-only EVM writes by default, **any wallet submitting on-chain transactions** (registering a project, publishing a release, revoking, or rotating a key) needs a registered ML-DSA-87 PQC key and an active **EVM authorization window**:
+
+1. Connect **QoreX** on **QoreChain Diana** (Chain ID `9800`) with testnet `QOR`.
+2. Go to **`/app`** and open the **New project** wizard.
+3. Check the **Key & EVM Window** panel at the start of the wizard. If your account does not have an active window, open one in QoreX or from `contracts/`:
+   ```bash
+   npm --workspace=@forrel/contracts run window -- status
+   npm --workspace=@forrel/contracts run window -- register   # if PQC key is not registered
+   npm --workspace=@forrel/contracts run window -- open       # opens a 600-block / 5-tx window
+   ```
+4. Walk through the end-to-end flow: **Register project → Publish release → Verify on `/app/verify` → Re-check → Revoke → Rotate key**.
+
 ## License
 
 This project is licensed under the **MIT License** — see [LICENSE](./LICENSE).
