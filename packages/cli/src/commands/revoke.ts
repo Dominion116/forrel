@@ -91,7 +91,7 @@ export async function runRevoke(opts: RevokeOptions): Promise<void> {
       [releaseId, reason, toHex(sig)],
     );
 
-    const url = explorerTxUrl(txHash);
+    const url = await explorerTxUrl(txHash);
     if (opts.json) {
       console.log(
         JSON.stringify(

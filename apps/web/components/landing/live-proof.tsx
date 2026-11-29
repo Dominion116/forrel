@@ -1,6 +1,7 @@
 "use client";
 
-import { DIANA_EXPLORER_URL, type Release } from "@forrel/core";
+import { type Release } from "@forrel/core";
+import { txUrl } from "@/lib/config";
 import { useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
@@ -123,7 +124,7 @@ function ReleaseRow({ release: r, now }: { release: Release; now: number | null 
         </button>
         {r.publishTxHash && (
           <a
-            href={`${DIANA_EXPLORER_URL}/tx/${r.publishTxHash}`}
+            href={txUrl(r.publishTxHash)}
             target="_blank"
             rel="noreferrer"
             className="group/link inline-flex items-center gap-1.5 text-body-sm text-muted-foreground hover:text-foreground"

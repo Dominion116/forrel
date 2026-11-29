@@ -96,7 +96,7 @@ export async function runRotate(opts: RotateOptions): Promise<void> {
     );
 
     const newFingerprint = keyFingerprint(newPair.publicKey);
-    const url = explorerTxUrl(txHash);
+    const url = await explorerTxUrl(txHash);
     if (opts.json) {
       console.log(
         JSON.stringify(

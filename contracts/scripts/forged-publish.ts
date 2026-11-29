@@ -11,8 +11,9 @@
 import {
   DIANA_CHAIN_ID,
   DIANA_DEPLOYMENT,
-  DIANA_EXPLORER_URL,
   DIANA_RPC_URL,
+  cosmosTxHashOf,
+  explorerCosmosTxUrl,
   encodePublishMsg,
   forrelRegistryAbi,
   generateSeed,
@@ -89,16 +90,21 @@ async function main() {
   if (!key || /^0x0+$/.test(key)) throw new Error("Set PRIVATE_KEY in contracts/.env.");
   const wallet = createWalletClient({ account: privateKeyToAccount(key), chain, transport: http(DIANA_RPC_URL) });
   // An explicit gas limit skips estimation, which would otherwise refuse to send a reverting call.
+  // Keep it modest: the EVM window reserves gas × fee up front from its value budget, and the
+  // rejected publish stops at pqcVerify, long before the SSTORE2 write a real publish pays for.
+  const gas = BigInt(process.env.ATTACK_GAS ?? "1200000");
   const hash = await wallet.writeContract({
     address: registry,
     abi: forrelRegistryAbi,
     functionName: "publish",
     args,
-    gas: 2_500_000n,
+    gas,
   });
-  console.log(`Sent: ${DIANA_EXPLORER_URL}/tx/${hash}`);
+  console.log(`Sent: ${hash}`);
   const receipt = await publicClient.waitForTransactionReceipt({ hash });
   console.log(`Receipt status: ${receipt.status} (expected: reverted), block ${receipt.blockNumber}`);
+  const cosmos = await cosmosTxHashOf(hash).catch(() => null);
+  if (cosmos) console.log(`Explorer (switch to Testnet): ${explorerCosmosTxUrl(cosmos)}`);
   if (receipt.status !== "reverted") process.exitCode = 1;
 }
 

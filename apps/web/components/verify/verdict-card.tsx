@@ -1,6 +1,7 @@
 "use client";
 
-import { DIANA_EXPLORER_URL, REVOKE_REASONS, type Release } from "@forrel/core";
+import { REVOKE_REASONS, type Release } from "@forrel/core";
+import { txUrl } from "@/lib/config";
 import {
   Layers,
   ShieldCheck,
@@ -236,7 +237,7 @@ function ReleaseFacts({ release }: { release: Release }) {
           release.publishTxHash ? (
             <a
               key="tx"
-              href={`${DIANA_EXPLORER_URL}/tx/${release.publishTxHash}`}
+              href={txUrl(release.publishTxHash)}
               target="_blank"
               rel="noreferrer"
               className="group/link inline-flex items-center gap-1.5 border-b border-control hover:border-brand-ink"
