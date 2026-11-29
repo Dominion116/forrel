@@ -24,6 +24,32 @@ The CLI and the live web app default to this registry, so `forrel verify` needs 
 
 ---
 
+![Forrel](./docs/featured-image.png)
+
+## Judge path (about 3 minutes, no wallet, nothing to install)
+
+1. Open **https://forrelonq.vercel.app/app/verify**.
+2. Download [`forrel-cli-v1.0.0.txt`](./demo/releases/v1.0.0/forrel-cli-v1.0.0.txt) (use **Download raw file**) and drop it in → **Revoked**, reason "Key compromised".
+3. Drop in [`forrel-cli-v1.0.0-tampered.txt`](./demo/releases/v1.0.0/forrel-cli-v1.0.0-tampered.txt), the same file with one word changed → **Unknown**.
+4. Open **[/app/projects/forrel-demo](https://forrelonq.vercel.app/app/projects/forrel-demo)**: signing key epoch 2 (rotated), the release history, and each release's signed message. Use **Re-check signature** to run `pqcVerify` live.
+5. Check the transactions in [Proof on-chain](#proof-on-chain).
+
+All demo files, hashes and expected verdicts are in [`demo/`](./demo/README.md).
+
+## Proof on-chain
+
+QoreChain Diana (chain 9800), project `forrel-demo`, account `0xe777fe40Abb80F14DEDeCfFcD3D8c4063F766073` (`qor1uamlus9thq83fhk7el7d8kxyqclhvcrnwp5s8v`).
+
+| Step | Transaction | What the contract checked |
+|---|---|---|
+| Deploy `ForrelRegistry` | [`0xcc64960c…2ff853`](https://explorer-testnet.qore.host/tx/0xcc64960c2fd315a52ae3d5d958f7cfa737df187033d45ea0b9da50cb182ff853) | n/a |
+| Register `forrel-demo` | [`0x7f1e4761…78dd1d`](https://explorer-testnet.qore.host/tx/0x7f1e47618eecb1472e7f9f61f93663dd1339e81f8109fef8930ce32a1f78dd1d) | Owner has a proven ML-DSA-87 key (`pqcKeyStatus`) |
+| Publish v1.0.0 | [`0x911eda94…32aa06`](https://explorer-testnet.qore.host/tx/0x911eda942ce404e1f543a97cf67fc31505f690e2e66f162a5c0c0be3b332aa06) | `pqcVerify` with the epoch 1 key |
+| Revoke v1.0.0 | [`0xfee38fb4…f27855`](https://explorer-testnet.qore.host/tx/0xfee38fb4d8665e4d33c50be7b0829938cd16b4e5e875dca72cce1c12b4f27855) | `pqcVerify` with the epoch 1 key |
+| Rotate to epoch 2 | [`0x1822912a…8122c5`](https://explorer-testnet.qore.host/tx/0x1822912abd51a5a6c2ead52bcd439c1ff5a25167e6d7a753694e1305668122c5) | `pqcVerify` with the epoch 1 key |
+
+Every EVM transaction on QoreChain also needs an authorisation window, opened on the native lane with a hybrid (secp256k1 + ML-DSA-87) signature, here through QoreX.
+
 ## Features
 
 - ✅ **Wallet-free verification** — Drop any file in the browser (stream-hashed locally in a Web Worker) or run `forrel verify` via read-only `eth_call`.
@@ -90,7 +116,8 @@ forrel/
 ├── packages/core/     # @forrel/core — encoders, SHA3-256, keyfiles, Signer, ABI, vectors
 ├── packages/cli/      # @forrel/cli — `forrel` CLI
 ├── contracts/         # @forrel/contracts — ForrelRegistry.sol, PQC.sol, SSTORE2.sol, window.ts
-└── docs/              # Message spec, scaffold notes, illustration brief
+├── demo/              # The exact demo release files, v1.0.1 publish script
+└── docs/              # Message spec, threat model, scaffold notes, illustration brief
 ```
 
 ---
@@ -98,6 +125,8 @@ forrel/
 ## CLI Usage (`forrel`)
 
 The `@forrel/cli` workspace shares `@forrel/core` with the web app so browser and CLI produce byte-identical signed messages.
+
+The CLI is not published to npm. Run it from the root of a clone after `npm install`, as `npx forrel …` or `node packages/cli/bin/forrel.mjs …`. (Don't use `npx --workspace`: it runs inside the package folder, so relative file paths break.)
 
 ### Commands
 
@@ -115,8 +144,8 @@ The `@forrel/cli` workspace shares `@forrel/core` with the web app so browser an
 
 ```bash
 # Offline machine: generate keyfile and sign release
-npx --workspace=@forrel/cli forrel keygen --out ./signing.forrel-key.json
-npx --workspace=@forrel/cli forrel sign ./dist/firmware.bin \
+npx forrel keygen --out ./signing.forrel-key.json
+npx forrel sign ./dist/firmware.bin \
   --project acme-router \
   --version 2.4.1 \
   --key ./signing.forrel-key.json \
@@ -124,8 +153,8 @@ npx --workspace=@forrel/cli forrel sign ./dist/firmware.bin \
 
 # Online CI runner: publish bundle and verify
 export FORREL_SUBMITTER_KEY="0x..."
-npx --workspace=@forrel/cli forrel publish ./dist/firmware.bin.forrel.json
-npx --workspace=@forrel/cli forrel verify ./dist/firmware.bin --project acme-router
+npx forrel publish ./dist/firmware.bin.forrel.json
+npx forrel verify ./dist/firmware.bin --project acme-router
 ```
 
 See [.github/workflows/forrel.yml](./.github/workflows/forrel.yml) for a GitHub Actions example (manual here; switch it to a tag trigger in your own repo).
@@ -192,6 +221,10 @@ npm --workspace=@forrel/core run gate
 
 - **Interactive Web Docs**: `/docs` (3-column reference), `/app/how-it-works`
 - **Message Specification**: [docs/message-spec.md](./docs/message-spec.md)
+- **Threat Model**: [docs/THREAT_MODEL.md](./docs/THREAT_MODEL.md)
+- **Demo files**: [demo/](./demo/README.md)
+- **AI usage**: [AI_USAGE.md](./AI_USAGE.md)
+- **Product plan**: [PRD.md](./PRD.md)
 - **Scaffold Notes**: [docs/scaffold-notes.md](./docs/scaffold-notes.md)
 - **Privacy & Terms**: `/privacy`, `/terms`
 
@@ -248,9 +281,20 @@ Because QoreChain blocks classical-only EVM writes by default, **any wallet subm
 
 This project is licensed under the **MIT License** — see [LICENSE](./LICENSE).
 
+## Starter kit
+
+Forrel started from [`create-qorechain-dapp`](https://www.npmjs.com/package/create-qorechain-dapp) `0.14.0` ([notes](./docs/scaffold-notes.md)):
+
+| Template (command) | Where it lives now |
+|---|---|
+| `npx create-qorechain-dapp forrel --template foundry --network testnet` | [`contracts/`](./contracts/): `foundry.toml`, `.env.example` and the EVM window helper [`scripts/window.ts`](./contracts/scripts/window.ts) |
+| `npx create-qorechain-dapp forrel --template viem-wagmi --network testnet` | The QoreX connector, chain definitions, EVM window check and REST proxy were moved from its Vite app into Next.js: [`apps/web/lib/wallet/`](./apps/web/lib/wallet/) and [`next.config.ts`](./apps/web/next.config.ts) |
+
 ## Acknowledgments
 
-- Scaffolded with [`create-qorechain-dapp`](https://www.npmjs.com/package/create-qorechain-dapp) (`0.14.0`) — see [docs/scaffold-notes.md](./docs/scaffold-notes.md)
 - [QoreChain](https://github.com/qorechain/qorechain-sdk) (`@qorechain/sdk`, `@qorechain/evm`, `@qorechain/qorex-rainbowkit`, `@qorechain/qoresign`)
 - [Noble Cryptography](https://paulmillr.com/noble/) (`@noble/post-quantum`, `@noble/hashes`, `@noble/ciphers`)
-- [viem](https://viem.sh), [wagmi](https://wagmi.sh), [RainbowKit](https://www.rainbowkit.com), [Next.js](https://nextjs.org), [Tailwind CSS](https://tailwindcss.com), [shadcn/ui](https://ui.shadcn.com), and [Foundry](https://getfoundry.sh)
+- [viem](https://viem.sh), [wagmi](https://wagmi.sh), [RainbowKit](https://www.rainbowkit.com), [Next.js](https://nextjs.org), [Tailwind CSS](https://tailwindcss.com), [shadcn/ui](https://ui.shadcn.com), and [Foundry](https://getfoundry.sh) (with [forge-std](https://github.com/foundry-rs/forge-std))
+- [next-themes](https://github.com/pacocoursey/next-themes), [TanStack Query](https://tanstack.com/query), [Commander](https://github.com/tj/commander.js), and the [Geist](https://vercel.com/font) and [IBM Plex Mono](https://github.com/IBM/plex) typefaces
+- Visual direction: the landing page's layout and typography style were modelled on the KaneCLI hackathon website. The code, copy and artwork here are Forrel's own.
+- Illustrations generated with Gemini 4 Hydrogen ([prompts](./docs/illustrations.md)). AI coding tools were used throughout: [AI_USAGE.md](./AI_USAGE.md)

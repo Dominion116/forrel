@@ -269,20 +269,21 @@ export default function DocsPage() {
               </div>
               <p className="text-body text-muted-foreground">
                 Verify any release in the browser without a wallet, or sign offline and publish from
-                CI using the <code>forrel</code> CLI:
+                CI using the <code>forrel</code> CLI. The CLI is not on npm yet: run these from the root of a
+                clone of the repository, after <code>npm install</code>.
               </p>
               <div className="flex flex-col gap-3">
                 <CodeSnippet
                   label="offline keygen"
-                  code="npx --workspace=@forrel/cli forrel keygen --out ./signing.forrel-key.json"
+                  code="npx forrel keygen --out ./signing.forrel-key.json"
                 />
                 <CodeSnippet
                   label="offline sign"
-                  code="npx --workspace=@forrel/cli forrel sign ./dist/app.bin --project acme-router --version 2.4.1 --key ./signing.forrel-key.json --seq 1"
+                  code="npx forrel sign ./dist/app.bin --project acme-router --version 2.4.1 --key ./signing.forrel-key.json --seq 1"
                 />
                 <CodeSnippet
                   label="publish and verify"
-                  code="npx --workspace=@forrel/cli forrel publish ./dist/app.bin.forrel.json && npx --workspace=@forrel/cli forrel verify ./dist/app.bin"
+                  code="npx forrel publish ./dist/app.bin.forrel.json && npx forrel verify ./dist/app.bin"
                 />
               </div>
             </section>

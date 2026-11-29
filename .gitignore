@@ -64,9 +64,7 @@ Desktop.ini
 *.swo
 *~
 
-# Scratch and internal docs (never committed)
-PRD.md
-prd.md
+# Scratch files (never committed)
 scratch/
 tmp/
 temp/
