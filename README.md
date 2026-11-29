@@ -1,9 +1,19 @@
 # Forrel
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![QoreChain Diana](https://img.shields.io/badge/Network-QoreChain%20Diana%20(9800)-daff52)](https://explore.qore.network)
+[![Built on QoreChain](https://build.qorechain.io/badge/forrel.svg)](https://build.qorechain.io/p/forrel)
+[![Build Before Q-Day: Quantum Pass](https://img.shields.io/badge/Build%20Before%20Q--Day-Quantum%20Pass-7c3aed)](https://build.qorechain.io/p/forrel)
+[![Live demo](https://img.shields.io/badge/Live%20demo-forrelonq.vercel.app-daff52)](https://forrelonq.vercel.app)
+[![QoreChain Diana](https://img.shields.io/badge/Network-QoreChain%20Diana%20(9800)-daff52)](https://explore.qore.network/address/0xd438B0A22F2404C8f10c1dbBBA6cA56B391E997d)
+[![Registry](https://img.shields.io/badge/ForrelRegistry-0xd438…997d-0a0a0a)](https://explore.qore.network/address/0xd438B0A22F2404C8f10c1dbBBA6cA56B391E997d)
+
 [![ML-DSA-87](https://img.shields.io/badge/Signature-ML--DSA--87%20(FIPS%20204)-0a0a0a)](./docs/message-spec.md)
 [![SHA3-256](https://img.shields.io/badge/Digest-SHA3--256%20(FIPS%20202)-0a0a0a)](./packages/core/src/hash.ts)
+[![pqcVerify on-chain](https://img.shields.io/badge/On--chain-pqcVerify%20%2B%20pqcKeyStatus-0a0a0a)](./contracts/src/lib/PQC.sol)
+[![Foundry tests](https://img.shields.io/badge/Foundry-61%20tests%20passing-success)](./contracts/test)
+[![Coverage](https://img.shields.io/badge/Registry%20coverage-100%25%20lines-success)](./contracts/test)
+[![Threat model](https://img.shields.io/badge/Docs-threat%20model-informational)](./docs/THREAT_MODEL.md)
+[![AI usage](https://img.shields.io/badge/AI--Native-AI__USAGE.md-informational)](./AI_USAGE.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
 > **Releases that still verify after Q-Day.** A post-quantum release and firmware signing log on QoreChain, verified on-chain by `pqcVerify`.
 
