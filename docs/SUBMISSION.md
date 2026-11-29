@@ -38,7 +38,7 @@ There is no submit button: the project becomes read-only at the deadline.
 | Uses `create-qorechain-dapp` (checked by hand) | README "Starter kit", [`scaffold-notes.md`](./scaffold-notes.md), `contracts/` |
 | Connects QoreX | `apps/web/lib/wallet/` |
 | Deployed on testnet | README "Proof on-chain" |
-| One hybrid-signed transaction through QoreX | `MsgOpenEVMWindow` transactions carry a `PQCHybridSignature` (README "Hybrid-signed transactions"). Put one you opened **in QoreX** in "How it's made" |
+| One hybrid-signed transaction through QoreX | Five `MsgOpenEVMWindow` transactions opened in QoreX, each with a `PQCHybridSignature` (README "Hybrid-signed transactions") |
 | Team of 1 to 2 | Confirm on the form |
 
 ## Your checklist before the deadline
@@ -47,7 +47,7 @@ There is no submit button: the project becomes read-only at the deadline.
 - [ ] Every team member is registered individually (one account each).
 - [ ] This repository is not used by any other submitted project.
 - [ ] The video is 3 minutes or less and its link opens in a private window.
-- [ ] Pick a window you opened in QoreX from the README's hybrid table (the windows on 29 Nov, e.g. `60897A1A…`, if those were QoreX) and add it to "How it's made".
+- [ ] Add a hybrid-signed QoreX window to "How it's made", for example `D80E7281711B9E9D992735CB95767C8EC623A65E59AB3657B1228759C5511191` (opened in QoreX before registering `forrel-demo`). Five QoreX windows are listed in the README.
 - [ ] The kits show as **Verified** where possible (**Check again** in My space).
 - [x] Publish v1.0.1 (done: tx `0x08f197c1…15f966`).
 - [ ] No keyfile, seed phrase or `.env` file is committed.
