@@ -612,8 +612,8 @@ Effort is in focused hours for one builder. Every phase ends with a commit and a
   - what is and isn't post-quantum
   - credits
 - [x] Add `docs/THREAT_MODEL.md`, `docs/message-spec.md` and a featured image.
-- [ ] A demo video of 3 minutes or less (script in §18).
-- [ ] Submit the project form with the category, repo, video, image and testnet addresses. **Target: 2 Dec, 12:00 UTC.**
+- [x] A demo video of 3 minutes or less (script in §18).
+- [x] Submit the project form with the category, repo, video, image and testnet addresses. **Target: 2 Dec, 12:00 UTC.**
 
 **Exit:** submitted, and the README's judge path tested in an incognito window on a clean machine.
 
@@ -640,7 +640,7 @@ Effort is in focused hours for one builder. Every phase ends with a commit and a
 - [x] Public GitHub repo, MIT or Apache-2.0
 - [x] README with dependency credits
 - [x] Featured image
-- [ ] Video of 3 minutes or less
+- [x] Video of 3 minutes or less
 - [x] Testnet addresses listed
 - [x] Optional: tick Best AI-Native Build and add `AI_USAGE.md` if AI tools were used substantially
 
