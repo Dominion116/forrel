@@ -27,7 +27,7 @@ import { PassphraseField } from "@/components/app/passphrase-field";
 import { FactList } from "@/components/app/primitives";
 import { ProjectGate } from "@/components/app/project-gate";
 import { TxStatus } from "@/components/app/tx-status";
-import { useWalletChecks } from "@/components/app/window-status-panel";
+import { WindowStatusPanel, useWalletChecks } from "@/components/app/window-status-panel";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/typography";
 import { getChainClient } from "@/lib/chain";
@@ -78,17 +78,29 @@ export function KeysView({ slug }: { slug: string }) {
   );
 }
 
-/** Wallet readiness line shown above every submit button. */
+/** Wallet readiness shown above every submit button: names the failing check and its fix. */
 function SubmitGate({ children }: { children: (ready: boolean) => ReactNode }) {
-  const { allOk } = useWalletChecks();
+  const { allOk, checks, loading } = useWalletChecks();
+  const failing = checks.filter((c) => c.ok === false);
+  const walletProblem = failing.some((c) => c.id === "wallet" || c.id === "network");
   return (
     <div className="flex flex-col gap-3">
       {!allOk && (
-        <div className="flex flex-wrap items-center gap-3 text-body-sm text-muted-foreground">
-          Connect QoreX on Diana with an open EVM window to submit.
-          <ConnectButton />
-          <Link href="/app/new" className="underline">
-            Check details
+        <div className="flex flex-col gap-3 text-body-sm text-muted-foreground">
+          {failing.length === 0 ? (
+            <div className="flex flex-wrap items-center gap-3">
+              {loading ? "Checking your QoreX account…" : "Connect QoreX on Diana with an open EVM window to submit."}
+              <ConnectButton />
+            </div>
+          ) : (
+            <>
+              <p>Can&apos;t submit yet:</p>
+              <WindowStatusPanel checks={failing} />
+              {walletProblem && <ConnectButton className="self-start" />}
+            </>
+          )}
+          <Link href="/app/new" className="self-start underline">
+            See all account checks
           </Link>
         </div>
       )}
