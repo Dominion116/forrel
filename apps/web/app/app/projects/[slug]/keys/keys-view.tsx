@@ -10,6 +10,7 @@ import {
   keypairFromSeed,
   signMessage,
   toHex,
+  verifyMessage,
   type Hex,
   type Keyfile,
   type Project,
@@ -121,15 +122,24 @@ function Rotate({ project }: { project: Project }) {
   const [downloaded, setDownloaded] = useState(false);
   const [progress, setProgress] = useState<number | null>(null);
   const [signature, setSignature] = useState<Hex | null>(null);
+  const [signError, setSignError] = useState<string | null>(null);
   const tx = useTx();
   const busy = tx.state.phase === "confirming" || tx.state.phase === "pending";
 
+  // One wipe per key. A shared effect on [authority, newKey] ran its cleanup when *either* changed,
+  // so generating the new key zeroed the already-unlocked authority key and the rotation was
+  // signed with an all-zero secret (SignatureInvalid on-chain).
   useEffect(
     () => () => {
       authority?.pair.secretKey.fill(0);
+    },
+    [authority],
+  );
+  useEffect(
+    () => () => {
       newKey?.seed.fill(0);
     },
-    [authority, newKey],
+    [newKey],
   );
 
   const message = useMemo(
@@ -282,7 +292,7 @@ function Rotate({ project }: { project: Project }) {
                 <Button
                   variant="outline"
                   disabled={!authority || !message || !downloaded || Boolean(signature)}
-                  onClick={() => message && authority && setSignature(toHex(signMessage(message.bytes, authority.pair.secretKey)))}
+                  onClick={() => message && authority && setSignature(signChecked(message.bytes, authority, setSignError))}
                 >
                   {signature ? "✓ Signed" : "Sign rotation"}
                 </Button>
@@ -306,6 +316,11 @@ function Rotate({ project }: { project: Project }) {
                 Estimated gas ≈ {formatInt(GAS_ESTIMATES.rotateKey)}. New epoch: {project.keyEpoch + 1}.
                 {!downloaded && newKey && " Download the new keyfile first: you can't publish without it."}
               </p>
+              {signError && (
+                <p role="alert" className="text-body-sm text-danger">
+                  {signError}
+                </p>
+              )}
               <TxStatus state={tx.state} />
             </div>
           )}
@@ -326,6 +341,7 @@ function Revoke({ project }: { project: Project }) {
   const [reason, setReason] = useState<RevokeReasonCode>(2);
   const [key, setKey] = useState<LoadedKey | null>(null);
   const [signature, setSignature] = useState<Hex | null>(null);
+  const [signError, setSignError] = useState<string | null>(null);
   const tx = useTx();
   const busy = tx.state.phase === "confirming" || tx.state.phase === "pending";
   const release = active.find((r) => r.releaseId.toString() === selected);
@@ -433,7 +449,7 @@ function Revoke({ project }: { project: Project }) {
                 <Button
                   variant="outline"
                   disabled={!key || !message || Boolean(signature)}
-                  onClick={() => message && key && setSignature(toHex(signMessage(message.bytes, key.pair.secretKey)))}
+                  onClick={() => message && key && setSignature(signChecked(message.bytes, key, setSignError))}
                 >
                   {signature ? "✓ Signed" : "Sign revocation"}
                 </Button>
@@ -450,6 +466,11 @@ function Revoke({ project }: { project: Project }) {
                 </Button>
               </div>
               <p className="text-body-sm text-muted-foreground">Estimated gas ≈ {formatInt(GAS_ESTIMATES.revoke)}. This can't be undone.</p>
+              {signError && (
+                <p role="alert" className="text-body-sm text-danger">
+                  {signError}
+                </p>
+              )}
               <TxStatus state={tx.state} />
             </div>
           )}
@@ -457,6 +478,20 @@ function Revoke({ project }: { project: Project }) {
       </Section>
     </div>
   );
+}
+
+/**
+ * Sign, then verify locally against the loaded key's public key before anything is submitted.
+ * Catches a wiped or wrong secret key here instead of as SignatureInvalid after paying gas.
+ */
+function signChecked(message: Uint8Array, key: LoadedKey, onError: (e: string | null) => void): Hex | null {
+  const signature = signMessage(message, key.pair.secretKey);
+  if (!verifyMessage(signature, message, key.pair.publicKey)) {
+    onError("The signature does not verify against the unlocked key. Reload the page and unlock the keyfile again.");
+    return null;
+  }
+  onError(null);
+  return toHex(signature);
 }
 
 function Section({ n, title, children }: { n: number; title: string; children: ReactNode }) {
