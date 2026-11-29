@@ -593,7 +593,7 @@ Effort is in focused hours for one builder. Every phase ends with a commit and a
 ### Phase 6: CLI (≈4 h)
 - [x] All the commands in §14, sharing `packages/core`.
 - [ ] An offline `sign` followed by a separate `publish` (shown with the network disabled during signing).
-- [ ] `verify` exit codes and `--json` output.
+- [x] `verify` exit codes and `--json` output.
 - [x] Publish as `npx`-runnable (a workspace build, or a published npm package if time allows).
 
 **Exit:** a release signed and published by the CLI verifies in the web app, and vice versa.
