@@ -7,6 +7,8 @@ import {
   DIANA_EXPLORER_URL,
   DIANA_RPC_URL,
   RegistryError,
+  cosmosTxHashOf,
+  explorerCosmosTxUrl,
   forrelRegistryAbi,
   isRegistryErrorCode,
   type Hex,
@@ -136,6 +138,15 @@ export async function simulateAndSend(
   }
 }
 
-export function explorerTxUrl(txHash: Hex): string {
-  return `${DIANA_EXPLORER_URL}/tx/${txHash}`;
+/**
+ * Explorer link for an EVM transaction. The explorer indexes Cosmos tx hashes, so look it up; the
+ * REST index can lag a block, so retry briefly. Falls back to the account-free explorer home.
+ */
+export async function explorerTxUrl(txHash: Hex): Promise<string> {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const cosmos = await cosmosTxHashOf(txHash).catch(() => null);
+    if (cosmos) return `${explorerCosmosTxUrl(cosmos)}  (switch the explorer to Testnet)`;
+    await new Promise((r) => setTimeout(r, 1500));
+  }
+  return `${DIANA_EXPLORER_URL} (search ${txHash} after switching to Testnet)`;
 }

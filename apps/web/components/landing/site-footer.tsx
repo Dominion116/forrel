@@ -4,7 +4,7 @@ import Link from "next/link";
 import { HashDisplay } from "@/components/ui/hash-display";
 import { Container, TextLink } from "@/components/ui/typography";
 
-import { DEPLOYED_REGISTRY, GITHUB_URL, ISSUES_URL } from "@/lib/config";
+import { DEPLOYED_REGISTRY, EXPLORER_NETWORK_HINT, GITHUB_URL, ISSUES_URL, addressUrl } from "@/lib/config";
 
 const REGISTRY = DEPLOYED_REGISTRY;
 const GITHUB = GITHUB_URL;
@@ -55,11 +55,13 @@ export function SiteFooter() {
           <p className="text-eyebrow text-muted-foreground">Registry</p>
           <div className="flex flex-col gap-3">
               <HashDisplay value={REGISTRY} label="registry address" />
-              <TextLink href={`${DIANA_EXPLORER_URL}/address/${REGISTRY}`} external>
+              <TextLink href={addressUrl(REGISTRY)} external>
                 View the contract
               </TextLink>
             </div>
-          <p className="text-body-sm text-muted-foreground">Diana testnet · chain 9800</p>
+          <p className="text-body-sm text-muted-foreground">
+            Diana testnet · chain 9800. {EXPLORER_NETWORK_HINT}
+          </p>
         </div>
       </Container>
 

@@ -3,7 +3,15 @@ import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { HashDisplay } from "@/components/ui/hash-display";
 import { Container, TextLink } from "@/components/ui/typography";
-import { CHAIN_MODE, DEPLOYED_REGISTRY, GITHUB_URL, ISSUES_URL, REGISTRY_ADDRESS, addressUrl } from "@/lib/config";
+import {
+  CHAIN_MODE,
+  DEPLOYED_REGISTRY,
+  EXPLORER_NETWORK_HINT,
+  GITHUB_URL,
+  ISSUES_URL,
+  REGISTRY_ADDRESS,
+  addressUrl,
+} from "@/lib/config";
 
 import { ConnectButton, NetworkBadge } from "./connect-button";
 import { AppNavLinks } from "./app-nav";
@@ -72,9 +80,12 @@ export function AppFooter() {
                 .
               </p>
             ) : (
-              <TextLink href={addressUrl(REGISTRY_ADDRESS)} external>
-                View on the explorer
-              </TextLink>
+              <>
+                <TextLink href={addressUrl(REGISTRY_ADDRESS)} external>
+                  View on the explorer
+                </TextLink>
+                <p className="text-body-sm text-muted-foreground">{EXPLORER_NETWORK_HINT}</p>
+              </>
             )}
           </div>
         </div>

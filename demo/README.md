@@ -25,7 +25,7 @@ node packages/cli/bin/forrel.mjs verify demo/releases/v1.0.0/forrel-cli-v1.0.0.t
 
 ## How v1.0.1 was published
 
-Published from the web app with the epoch 2 key: [`0x08f197c1…15f966`](https://explorer-testnet.qore.host/tx/0x08f197c10459dead0437842eee5f2a3c3cfb457e4de9e6a3891ab1d0a715f966) (block 10,983,076, seq 2).
+Published from the web app with the epoch 2 key: [`0x08f197c1…15f966`](https://explore.qore.network/tx/F7822144A9737799BE952585BEDA68B0FFEEEEAE861B04A1C6A9DB2AA8AFAC60) (block 10,983,076, seq 2).
 
 The steps below are kept for reference. v1.0.1 can't be published again: a version is accepted once per project.
 
@@ -93,4 +93,4 @@ npm --workspace=@forrel/contracts run attack -- --send    # leaves a reverted tr
 ```
 
 `--send` needs an open window and uses one of its transactions. The transaction is **meant** to
-fail. Add its hash to the proof table.
+fail. Already done once: see the attack row in the README's proof table.

@@ -60,7 +60,7 @@ export async function runPublish(bundlePath: string, opts: PublishOptions): Prom
     [bundle.projectId, bundle.version, bundle.artifactHash, bundle.metaHash, signatureHex],
   );
 
-  const url = explorerTxUrl(txHash);
+  const url = await explorerTxUrl(txHash);
   if (opts.json) {
     console.log(
       JSON.stringify(

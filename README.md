@@ -1,7 +1,7 @@
 # Forrel
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![QoreChain Diana](https://img.shields.io/badge/Network-QoreChain%20Diana%20(9800)-daff52)](https://explorer-testnet.qore.host)
+[![QoreChain Diana](https://img.shields.io/badge/Network-QoreChain%20Diana%20(9800)-daff52)](https://explore.qore.network)
 [![ML-DSA-87](https://img.shields.io/badge/Signature-ML--DSA--87%20(FIPS%20204)-0a0a0a)](./docs/message-spec.md)
 [![SHA3-256](https://img.shields.io/badge/Digest-SHA3--256%20(FIPS%20202)-0a0a0a)](./packages/core/src/hash.ts)
 
@@ -16,7 +16,7 @@ Forrel lets software and firmware maintainers publish a record of each release: 
 | | |
 |---|---|
 | Web app | https://forrelonq.vercel.app |
-| ForrelRegistry (Diana, chain 9800) | [`0xd438B0A22F2404C8f10c1dbBBA6cA56B391E997d`](https://explorer-testnet.qore.host/address/0xd438B0A22F2404C8f10c1dbBBA6cA56B391E997d) |
+| ForrelRegistry (Diana, chain 9800) | [`0xd438B0A22F2404C8f10c1dbBBA6cA56B391E997d`](https://explore.qore.network/address/0xd438B0A22F2404C8f10c1dbBBA6cA56B391E997d) |
 | Deployed at block | 10,921,807 ([`deployments/diana.json`](./deployments/diana.json)) |
 | On-chain gate | Signatures from `@forrel/core` verify through the real `pqcVerify` on Diana: [docs/message-spec.md](./docs/message-spec.md) |
 
@@ -41,14 +41,17 @@ All demo files, hashes and expected verdicts are in [`demo/`](./demo/README.md).
 
 QoreChain Diana (chain 9800), project `forrel-demo`, account `0xe777fe40Abb80F14DEDeCfFcD3D8c4063F766073` (`qor1uamlus9thq83fhk7el7d8kxyqclhvcrnwp5s8v`).
 
-| Step | Transaction | What the contract checked |
+| Step | Transaction (EVM hash; links open the Cosmos tx) | What the contract checked |
 |---|---|---|
-| Deploy `ForrelRegistry` | [`0xcc64960c…2ff853`](https://explorer-testnet.qore.host/tx/0xcc64960c2fd315a52ae3d5d958f7cfa737df187033d45ea0b9da50cb182ff853) | n/a |
-| Register `forrel-demo` | [`0x7f1e4761…78dd1d`](https://explorer-testnet.qore.host/tx/0x7f1e47618eecb1472e7f9f61f93663dd1339e81f8109fef8930ce32a1f78dd1d) | Owner has a proven ML-DSA-87 key (`pqcKeyStatus`) |
-| Publish v1.0.0 | [`0x911eda94…32aa06`](https://explorer-testnet.qore.host/tx/0x911eda942ce404e1f543a97cf67fc31505f690e2e66f162a5c0c0be3b332aa06) | `pqcVerify` with the epoch 1 key |
-| Revoke v1.0.0 | [`0xfee38fb4…f27855`](https://explorer-testnet.qore.host/tx/0xfee38fb4d8665e4d33c50be7b0829938cd16b4e5e875dca72cce1c12b4f27855) | `pqcVerify` with the epoch 1 key |
-| Rotate to epoch 2 | [`0x1822912a…8122c5`](https://explorer-testnet.qore.host/tx/0x1822912abd51a5a6c2ead52bcd439c1ff5a25167e6d7a753694e1305668122c5) | `pqcVerify` with the epoch 1 key |
-| Publish v1.0.1 | [`0x08f197c1…15f966`](https://explorer-testnet.qore.host/tx/0x08f197c10459dead0437842eee5f2a3c3cfb457e4de9e6a3891ab1d0a715f966) | `pqcVerify` with the epoch 2 key |
+| Deploy `ForrelRegistry` | [`0xcc64960c…2ff853`](https://explore.qore.network/tx/BB1E4DAFCF471AEB69B485834E7561818778E14F1F0C7E24A40087EB6D43FCFD) | n/a |
+| Register `forrel-demo` | [`0x7f1e4761…78dd1d`](https://explore.qore.network/tx/845B132B89CCDC19B641A96508645F3F9189A6CDB488B6399037BA861205358E) | Owner has a proven ML-DSA-87 key (`pqcKeyStatus`) |
+| Publish v1.0.0 | [`0x911eda94…32aa06`](https://explore.qore.network/tx/998196530EE0400EA71E0EE63B27285504250243F6C47AD756F0A77C9C887FE8) | `pqcVerify` with the epoch 1 key |
+| Revoke v1.0.0 | [`0xfee38fb4…f27855`](https://explore.qore.network/tx/2DAEF2B41739999A3491B96ECD8BA5FFB29B1B546980212C89A8F0BD632FEB0E) | `pqcVerify` with the epoch 1 key |
+| Rotate to epoch 2 | [`0x1822912a…8122c5`](https://explore.qore.network/tx/EED4604BDCFFB6AC27325C2558EC2BD24C6B1D6BF80F4AB0B82D84DB684750E3) | `pqcVerify` with the epoch 1 key |
+| Publish v1.0.1 | [`0x08f197c1…15f966`](https://explore.qore.network/tx/F7822144A9737799BE952585BEDA68B0FFEEEEAE861B04A1C6A9DB2AA8AFAC60) | `pqcVerify` with the epoch 2 key |
+| **Attack:** publish signed by a stranger's ML-DSA-87 key | [`0xed8f96c3…c80bb3`](https://explore.qore.network/tx/86C50B61FECD684354295625896106A614829149AB7DDEA6EED369A0FCE3BF02) | Rejected with `SignatureInvalid`: the EVM call reverted (`ethereumTxFailed: execution reverted`) and nothing was stored. Reproduce with `npm --workspace=@forrel/contracts run attack` |
+
+The explorer, [explore.qore.network](https://explore.qore.network), opens on **mainnet**: switch it to **Testnet** first. It lists transactions by their Cosmos hash, which the links above use; the EVM hash is shown as the link text. In the explorer, the attack transaction shows as included, with the EVM failure in its events.
 
 Every EVM transaction on QoreChain also needs an authorisation window, opened on the native lane with a hybrid (secp256k1 + ML-DSA-87) signature, here through QoreX.
 

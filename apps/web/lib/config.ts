@@ -30,8 +30,13 @@ export const CHAIN_ID = DIANA_CHAIN_ID;
 export const GITHUB_URL = "https://github.com/Dominion116/forrel";
 export const VECTORS_URL = `${GITHUB_URL}/tree/main/packages/core/vectors`;
 
-export const txUrl = (hash: string) => `${DIANA_EXPLORER_URL}/tx/${hash}`;
+/**
+ * Explorer links. Transactions go through our `/tx/<evm hash>` route, which finds the Cosmos hash
+ * the explorer needs and redirects. The explorer opens on mainnet: Diana needs "Testnet" selected.
+ */
+export const txUrl = (hash: string) => `/tx/${hash}`;
 export const addressUrl = (addr: string) => `${DIANA_EXPLORER_URL}/address/${addr}`;
+export const EXPLORER_NETWORK_HINT = "On the explorer, switch the network to Testnet.";
 
 /** Rough gas per action (PRD §12.4), shown before submitting. */
 export const GAS_ESTIMATES = {
