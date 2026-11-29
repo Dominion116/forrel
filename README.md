@@ -57,15 +57,17 @@ The explorer, [explore.qore.network](https://explore.qore.network), opens on **m
 
 Every EVM transaction on QoreChain needs an authorisation window. Opening one is a native-lane `MsgOpenEVMWindow` signed **hybrid**: secp256k1 plus an ML-DSA-87 signature carried in a `PQCHybridSignature` extension. Each Forrel write above was sent under one of these:
 
-| Step | Cosmos transaction | Signature |
+| Step | Cosmos transaction | Signed |
 |---|---|---|
 | Register the account's ML-DSA-87 key (`MsgRegisterPQCKeyV2`) | [`20BE9CF3…`](https://explore.qore.network/tx/20BE9CF36A803D8192A263FE83F897C367740573AFF94AD4E03875012275E4B2) | Classical, with proof of possession |
-| Open window before the deploy | [`D4B5EC77…`](https://explore.qore.network/tx/D4B5EC77D310FD9EC6D6834638410093B231EE5EA422AF7554B5EB0B943B667C) | Hybrid |
-| Open window before registering `forrel-demo` | [`B170A019…`](https://explore.qore.network/tx/B170A01994A1EA0D4BCA408CE4D6C25E0081E997C576570EB5AB6EFA92820BCD), [`D80E7281…`](https://explore.qore.network/tx/D80E7281711B9E9D992735CB95767C8EC623A65E59AB3657B1228759C5511191) | Hybrid |
-| Open window before publish v1.0.0 | [`4F3EF674…`](https://explore.qore.network/tx/4F3EF674E3BCEA781821A29875FA9F22018E384D13C3DF06BB48F5489E45B147) | Hybrid |
-| Open window before revoke | [`C15F302C…`](https://explore.qore.network/tx/C15F302CEC3A6220234700FADC1300528A74CD5EFDAAA55BACAC284954C10A95) | Hybrid |
-| Open window before rotate | [`CA5E0752…`](https://explore.qore.network/tx/CA5E0752958D11E2EB0DFFDE1AAD5FD367554494056033382629021C44902FD0) | Hybrid |
-| Open window before publish v1.0.1 and the attack | [`60897A1A…`](https://explore.qore.network/tx/60897A1A7277484561844D6FE764D76787CE5E849DE27D06AB25511CC9864E97) | Hybrid |
+| Open window before the deploy | [`D4B5EC77…`](https://explore.qore.network/tx/D4B5EC77D310FD9EC6D6834638410093B231EE5EA422AF7554B5EB0B943B667C) | Hybrid, by the [`window` script](./contracts/scripts/window.ts) |
+| Open window before registering `forrel-demo` | [`B170A019…`](https://explore.qore.network/tx/B170A01994A1EA0D4BCA408CE4D6C25E0081E997C576570EB5AB6EFA92820BCD) (script), [`D80E7281…`](https://explore.qore.network/tx/D80E7281711B9E9D992735CB95767C8EC623A65E59AB3657B1228759C5511191) (**QoreX**) | Hybrid |
+| Open window before publish v1.0.0 | [`4F3EF674…`](https://explore.qore.network/tx/4F3EF674E3BCEA781821A29875FA9F22018E384D13C3DF06BB48F5489E45B147) | Hybrid, **in QoreX** |
+| Open window before revoke | [`C15F302C…`](https://explore.qore.network/tx/C15F302CEC3A6220234700FADC1300528A74CD5EFDAAA55BACAC284954C10A95) | Hybrid, **in QoreX** |
+| Open window before rotate | [`CA5E0752…`](https://explore.qore.network/tx/CA5E0752958D11E2EB0DFFDE1AAD5FD367554494056033382629021C44902FD0) | Hybrid, **in QoreX** |
+| Open window before publish v1.0.1 and the attack | [`60897A1A…`](https://explore.qore.network/tx/60897A1A7277484561844D6FE764D76787CE5E849DE27D06AB25511CC9864E97) | Hybrid, **in QoreX** |
+
+The QoreX windows are the ones opened for 300 blocks with a 1,000,000 uqor budget; the script's are 600 blocks and 3,750,000 uqor. Each Forrel write was then approved in QoreX too.
 
 Contract pages on the explorer show no transactions: it lists transactions by **sender**, and a contract never sends one. Use the account link above.
 
