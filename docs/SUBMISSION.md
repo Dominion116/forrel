@@ -14,7 +14,7 @@ There is no submit button: the project becomes read-only at the deadline.
 | Repository | https://github.com/Dominion116/forrel (public, MIT) |
 | Cover image | [`featured-image.png`](./featured-image.png) (1920 × 1080) |
 | Video | *add your link* (3 minutes or less, showing the project working) |
-| Testnet address | `qor1uamlus9thq83fhk7el7d8kxyqclhvcrnwp5s8v` (also add any other address linked from QoreX that sent transactions) |
+| Testnet address | `qor1uamlus9thq83fhk7el7d8kxyqclhvcrnwp5s8v` ([its transactions](https://explore.qore.network/address/qor1uamlus9thq83fhk7el7d8kxyqclhvcrnwp5s8v), Testnet) (also add any other address linked from QoreX that sent transactions) |
 | Contract | `0xd438B0A22F2404C8f10c1dbBBA6cA56B391E997d` |
 | Kits and features | Select only what is in the code: QoreChain SDK, create-qorechain-dapp, QoreSign, QoreX integration, and the Solidity PQC verify and key status features |
 | AI-native option | Tick it to enter Best AI-Native Build ([`AI_USAGE.md`](../AI_USAGE.md)) |
@@ -38,7 +38,7 @@ There is no submit button: the project becomes read-only at the deadline.
 | Uses `create-qorechain-dapp` (checked by hand) | README "Starter kit", [`scaffold-notes.md`](./scaffold-notes.md), `contracts/` |
 | Connects QoreX | `apps/web/lib/wallet/` |
 | Deployed on testnet | README "Proof on-chain" |
-| One hybrid-signed transaction through QoreX | Opening the EVM window in QoreX. Put its transaction hash in "How it's made" |
+| One hybrid-signed transaction through QoreX | `MsgOpenEVMWindow` transactions carry a `PQCHybridSignature` (README "Hybrid-signed transactions"). Put one you opened **in QoreX** in "How it's made" |
 | Team of 1 to 2 | Confirm on the form |
 
 ## Your checklist before the deadline
@@ -47,7 +47,7 @@ There is no submit button: the project becomes read-only at the deadline.
 - [ ] Every team member is registered individually (one account each).
 - [ ] This repository is not used by any other submitted project.
 - [ ] The video is 3 minutes or less and its link opens in a private window.
-- [ ] The window-opening transaction hash from QoreX is added to "How it's made".
+- [ ] Pick a window you opened in QoreX from the README's hybrid table (the windows on 29 Nov, e.g. `60897A1A…`, if those were QoreX) and add it to "How it's made".
 - [ ] The kits show as **Verified** where possible (**Check again** in My space).
 - [x] Publish v1.0.1 (done: tx `0x08f197c1…15f966`).
 - [ ] No keyfile, seed phrase or `.env` file is committed.
