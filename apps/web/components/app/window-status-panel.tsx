@@ -50,17 +50,25 @@ export function useWalletChecks() {
       id: "wallet",
       label: "QoreX connected",
       // While the previous session is being restored, show it as pending rather than failed.
-      ok: w.reconnecting ? null : w.status === "connected",
-      detail:
-        w.status === "connected"
+      ok: w.reconnecting ? null : w.status === "connected" && !w.locked,
+      detail: w.locked
+        ? "QoreX is locked. Unlock it to continue; your session is kept."
+        : w.status === "connected"
           ? (addr ?? "")
           : w.reconnecting
             ? "Reconnecting QoreX…"
             : "Connect the account that will own the project.",
-      fix: w.status !== "connected" && !w.reconnecting && (
-        <Button variant="outline-brand" size="sm" onClick={w.connect}>
-          Connect QoreX
+      fix: w.locked ? (
+        <Button variant="outline-brand" size="sm" onClick={w.unlock}>
+          Unlock QoreX
         </Button>
+      ) : (
+        w.status !== "connected" &&
+        !w.reconnecting && (
+          <Button variant="outline-brand" size="sm" onClick={w.connect}>
+            Connect QoreX
+          </Button>
+        )
       ),
     },
     {

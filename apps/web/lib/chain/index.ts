@@ -21,10 +21,14 @@ export const diana = defineChain({
 
 /** QoreX through wagmi, imported only when a write happens (never during server rendering). */
 async function connectedWallet(): Promise<WalletClient> {
-  const [{ getWalletClient }, { wagmiConfig }] = await Promise.all([
+  const [{ getWalletClient }, { wagmiConfig }, lock] = await Promise.all([
     import("wagmi/actions"),
     import("@/lib/wallet/wagmi"),
+    import("@/lib/wallet/lock"),
   ]);
+  // QoreX locks itself (auto-lock, or its idle background worker was suspended). Unlock first so
+  // the transaction prompt appears instead of a "no account" error.
+  if (lock.isWalletLocked()) await lock.unlockQorex();
   return (await getWalletClient(wagmiConfig, { chainId: DIANA_CHAIN_ID })) as unknown as WalletClient;
 }
 

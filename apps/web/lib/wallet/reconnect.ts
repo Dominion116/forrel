@@ -3,6 +3,7 @@
 import { getQorexEip1193Provider } from "@qorechain/qorex-rainbowkit";
 import { reconnect } from "wagmi/actions";
 
+import { setWalletLocked } from "./lock";
 import { wagmiConfig } from "./wagmi";
 
 /**
@@ -92,13 +93,14 @@ function waitForIdle(timeoutMs: number): Promise<void> {
 
 /**
  * Fallback for wagmi's reconnect-on-mount, run once per page load (safe under React Strict Mode).
- * If QoreX was already injected, wagmi restores the session itself and this does nothing.
+ * If wagmi already restored the session, this does nothing. If QoreX is present but locked,
+ * the wallet is marked locked so the UI offers "Unlock QoreX".
  */
 export async function restoreWalletSession(): Promise<void> {
   if (started || typeof window === "undefined") return;
   started = true;
 
-  if (getQorexEip1193Provider() || !(await hadSession())) return;
+  if (!(await hadSession())) return;
 
   setRestoring(true);
   try {
@@ -107,6 +109,11 @@ export async function restoreWalletSession(): Promise<void> {
     await waitForIdle(WAIT_MS);
     if (wagmiConfig.state.status !== "connected") {
       await reconnect(wagmiConfig).catch(() => undefined);
+    }
+    // QoreX is there and this site was connected, but it returned no account: it is locked.
+    // Offer "Unlock QoreX" rather than a fresh "Connect QoreX".
+    if (wagmiConfig.state.status !== "connected") {
+      setWalletLocked(true);
     }
   } finally {
     setRestoring(false);
