@@ -10,6 +10,7 @@
     "test": "forge test",
     "abi": "forge build && node scripts/export-abi.mjs",
     "e2e": "tsx scripts/live-e2e.ts",
+    "attack": "tsx --env-file-if-exists=.env scripts/forged-publish.ts",
     "coverage": "forge coverage --report summary --no-match-coverage \"(test|script)/\"",
     "window": "tsx --env-file=.env scripts/window.ts",
     "deploy:testnet": "forge script script/Deploy.s.sol --rpc-url qorechain_testnet --broadcast",

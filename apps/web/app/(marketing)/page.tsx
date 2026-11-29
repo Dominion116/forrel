@@ -503,7 +503,8 @@ export default function LandingPage() {
                 <Step n={3} title="Verify anywhere">
                   <CodeSnippet typing label="verify command" code="npx forrel verify ./app.bin" />
                   <p className="text-body-sm text-muted-foreground">
-                    Exit code 0 verified, 1 unknown, 2 revoked, 3 error.
+                    Exit code 0 verified, 1 unknown, 2 revoked, 3 error. The CLI isn&apos;t on npm yet: run it from a
+                    clone of the repository.
                   </p>
                 </Step>
               </StepList>

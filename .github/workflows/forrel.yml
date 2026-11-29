@@ -45,7 +45,7 @@ jobs:
 
       - name: Sign release bundle
         run: |
-          npx --workspace=@forrel/cli forrel sign ./dist/artifact.bin \
+          npx --no-install forrel sign ./dist/artifact.bin \
             --project "$FORREL_PROJECT_SLUG" \
             --version "${{ inputs.version }}" \
             --key /tmp/signing.forrel-key.json \
@@ -56,13 +56,13 @@ jobs:
           FORREL_PROJECT_SLUG: ${{ vars.FORREL_PROJECT_SLUG }}
 
       - name: Publish bundle to QoreChain Diana
-        run: npx --workspace=@forrel/cli forrel publish ./dist/artifact.bin.forrel.json
+        run: npx --no-install forrel publish ./dist/artifact.bin.forrel.json
         env:
           FORREL_SUBMITTER_KEY: ${{ secrets.FORREL_SUBMITTER_KEY }}
           FORREL_REGISTRY: ${{ vars.FORREL_REGISTRY }}
 
       - name: Verify published artifact
-        run: npx --workspace=@forrel/cli forrel verify ./dist/artifact.bin --project "$FORREL_PROJECT_SLUG"
+        run: npx --no-install forrel verify ./dist/artifact.bin --project "$FORREL_PROJECT_SLUG"
         env:
           FORREL_REGISTRY: ${{ vars.FORREL_REGISTRY }}
           FORREL_PROJECT_SLUG: ${{ vars.FORREL_PROJECT_SLUG }}
