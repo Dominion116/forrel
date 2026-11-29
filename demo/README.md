@@ -20,8 +20,14 @@ node packages/cli/bin/forrel.mjs verify demo/releases/v1.0.0/forrel-cli-v1.0.0.t
 |---|---|---|---|
 | [`v1.0.0/forrel-cli-v1.0.0.txt`](./releases/v1.0.0/forrel-cli-v1.0.0.txt) | `0xf255329989d4e1d157b74a0689afb3b3000e9f23bb47f830e102661b129952e1` | **Revoked** (key compromised, a demo revocation) | 2 |
 | [`v1.0.0/forrel-cli-v1.0.0-tampered.txt`](./releases/v1.0.0/forrel-cli-v1.0.0-tampered.txt) | `0x6c2721c3f3c0392986d8d30402ab9e901158af306300c3debaea3fa756c8cf4a` | **Unknown** (never published) | 1 |
-| [`v1.0.1/forrel-cli-v1.0.1.txt`](./releases/v1.0.1/forrel-cli-v1.0.1.txt) | `0x36d8e3a12bd26eb8007f0292fe49156c837155ba0bb17d511c680799856f45a0` | **Unknown** until v1.0.1 is published, then **Verified** | 1, then 0 |
+| [`v1.0.1/forrel-cli-v1.0.1.txt`](./releases/v1.0.1/forrel-cli-v1.0.1.txt) | `0x36d8e3a12bd26eb8007f0292fe49156c837155ba0bb17d511c680799856f45a0` | **Verified** (key epoch 2) | 0 |
 | [`v1.0.1/forrel-cli-v1.0.1-tampered.txt`](./releases/v1.0.1/forrel-cli-v1.0.1-tampered.txt) | `0xc0d15b02df8175f4cd0140bf1fbd0b4a6f46b3b3edc67f778d94a67195a8213c` | **Unknown** | 1 |
+
+## How v1.0.1 was published
+
+Published from the web app with the epoch 2 key: [`0x08f197c1…15f966`](https://explorer-testnet.qore.host/tx/0x08f197c10459dead0437842eee5f2a3c3cfb457e4de9e6a3891ab1d0a715f966) (block 10,983,076, seq 2).
+
+The steps below are kept for reference. v1.0.1 can't be published again: a version is accepted once per project.
 
 ## Publish v1.0.1 (maintainer only)
 

@@ -49,5 +49,5 @@ There is no submit button: the project becomes read-only at the deadline.
 - [ ] The video is 3 minutes or less and its link opens in a private window.
 - [ ] The window-opening transaction hash from QoreX is added to "How it's made".
 - [ ] The kits show as **Verified** where possible (**Check again** in My space).
-- [ ] Publish v1.0.1 ([steps](../demo/README.md#publish-v101-maintainer-only)).
+- [x] Publish v1.0.1 (done: tx `0x08f197c1…15f966`).
 - [ ] No keyfile, seed phrase or `.env` file is committed.

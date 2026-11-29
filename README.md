@@ -30,9 +30,10 @@ The CLI and the live web app default to this registry, so `forrel verify` needs 
 
 1. Open **https://forrelonq.vercel.app/app/verify**.
 2. Download [`forrel-cli-v1.0.0.txt`](./demo/releases/v1.0.0/forrel-cli-v1.0.0.txt) (use **Download raw file**) and drop it in → **Revoked**, reason "Key compromised".
-3. Drop in [`forrel-cli-v1.0.0-tampered.txt`](./demo/releases/v1.0.0/forrel-cli-v1.0.0-tampered.txt), the same file with one word changed → **Unknown**.
-4. Open **[/app/projects/forrel-demo](https://forrelonq.vercel.app/app/projects/forrel-demo)**: signing key epoch 2 (rotated), the release history, and each release's signed message. Use **Re-check signature** to run `pqcVerify` live.
-5. Check the transactions in [Proof on-chain](#proof-on-chain).
+3. Drop in [`forrel-cli-v1.0.1.txt`](./demo/releases/v1.0.1/forrel-cli-v1.0.1.txt) → **Verified**, signed with the rotated key (epoch 2).
+4. Drop in [`forrel-cli-v1.0.0-tampered.txt`](./demo/releases/v1.0.0/forrel-cli-v1.0.0-tampered.txt), the same file with one word changed → **Unknown**.
+5. Open **[/app/projects/forrel-demo](https://forrelonq.vercel.app/app/projects/forrel-demo)**: signing key epoch 2 (rotated), the release history, and each release's signed message. Use **Re-check signature** to run `pqcVerify` live.
+6. Check the transactions in [Proof on-chain](#proof-on-chain).
 
 All demo files, hashes and expected verdicts are in [`demo/`](./demo/README.md).
 
@@ -47,6 +48,7 @@ QoreChain Diana (chain 9800), project `forrel-demo`, account `0xe777fe40Abb80F14
 | Publish v1.0.0 | [`0x911eda94…32aa06`](https://explorer-testnet.qore.host/tx/0x911eda942ce404e1f543a97cf67fc31505f690e2e66f162a5c0c0be3b332aa06) | `pqcVerify` with the epoch 1 key |
 | Revoke v1.0.0 | [`0xfee38fb4…f27855`](https://explorer-testnet.qore.host/tx/0xfee38fb4d8665e4d33c50be7b0829938cd16b4e5e875dca72cce1c12b4f27855) | `pqcVerify` with the epoch 1 key |
 | Rotate to epoch 2 | [`0x1822912a…8122c5`](https://explorer-testnet.qore.host/tx/0x1822912abd51a5a6c2ead52bcd439c1ff5a25167e6d7a753694e1305668122c5) | `pqcVerify` with the epoch 1 key |
+| Publish v1.0.1 | [`0x08f197c1…15f966`](https://explorer-testnet.qore.host/tx/0x08f197c10459dead0437842eee5f2a3c3cfb457e4de9e6a3891ab1d0a715f966) | `pqcVerify` with the epoch 2 key |
 
 Every EVM transaction on QoreChain also needs an authorisation window, opened on the native lane with a hybrid (secp256k1 + ML-DSA-87) signature, here through QoreX.
 
