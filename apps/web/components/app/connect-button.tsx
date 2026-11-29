@@ -35,6 +35,20 @@ export function ConnectButton({ className }: { className?: string }) {
     );
   }
 
+  if (w.locked) {
+    return (
+      <Button
+        variant="outline-brand"
+        size="sm"
+        onClick={w.unlock}
+        className={className}
+        title={w.address ? `QoreX is locked (${w.address})` : "QoreX is locked"}
+      >
+        Unlock QoreX
+      </Button>
+    );
+  }
+
   if (w.status === "disconnected") {
     return (
       <Button variant="outline-brand" size="sm" onClick={w.connect} className={className}>

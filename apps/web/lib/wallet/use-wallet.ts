@@ -7,6 +7,13 @@ import { useAccount, useDisconnect, useSwitchChain } from "wagmi";
 
 import { CHAIN_MODE } from "@/lib/config";
 
+import {
+  isWalletLocked,
+  isWalletLockedOnServer,
+  setWalletLocked,
+  subscribeLocked,
+  unlockQorex,
+} from "./lock";
 import { isRestoring, isRestoringOnServer, subscribeRestoring } from "./reconnect";
 
 import {
@@ -22,11 +29,17 @@ export interface WalletView {
   status: "disconnected" | "connected";
   /** Restoring the previous session after a page load (live mode). Not connected yet. */
   reconnecting: boolean;
+  /**
+   * QoreX is locked (auto-lock, or its idle background worker was suspended). The session is
+   * kept; `unlock()` opens QoreX's unlock prompt. Live mode only.
+   */
+  locked: boolean;
   address: Hex | null;
   chainId: number | null;
   onDiana: boolean;
   scenario: MockScenario | null;
   connect: () => void;
+  unlock: () => void;
   disconnect: () => void;
   switchToDiana: () => void;
 }
@@ -39,6 +52,7 @@ export function useWallet(): WalletView {
   const mock = useSyncExternalStore(subscribeMockWallet, getMockWallet, getServerMockWallet);
   const account = useAccount();
   const restoring = useSyncExternalStore(subscribeRestoring, isRestoring, isRestoringOnServer);
+  const locked = useSyncExternalStore(subscribeLocked, isWalletLocked, isWalletLockedOnServer);
   const { disconnect } = useDisconnect();
   const { switchChain } = useSwitchChain();
   const { openConnectModal } = useConnectModal();
@@ -48,11 +62,13 @@ export function useWallet(): WalletView {
       mode: "mock",
       status: mock.connected ? "connected" : "disconnected",
       reconnecting: false,
+      locked: false,
       address: mock.connected ? mock.address : null,
       chainId: mock.connected ? mock.chainId : null,
       onDiana: mock.chainId === DIANA_CHAIN_ID,
       scenario: mock.scenario,
       connect: () => updateMockWallet({ connected: true }),
+      unlock: () => undefined,
       disconnect: () => updateMockWallet({ connected: false }),
       switchToDiana: () => updateMockWallet({ chainId: DIANA_CHAIN_ID }),
     };
@@ -62,14 +78,21 @@ export function useWallet(): WalletView {
     mode: "live",
     status: account.isConnected ? "connected" : "disconnected",
     reconnecting:
+      !locked &&
       !account.isConnected &&
       (restoring || account.status === "reconnecting" || account.status === "connecting"),
+    locked,
     address: (account.address as Hex | undefined) ?? null,
     chainId: account.chainId ?? null,
     onDiana: account.chainId === DIANA_CHAIN_ID,
     scenario: null,
     connect: () => openConnectModal?.(),
-    disconnect: () => disconnect(),
+    // A cancelled unlock just leaves the wallet locked; the button stays available.
+    unlock: () => void unlockQorex().catch(() => undefined),
+    disconnect: () => {
+      setWalletLocked(false);
+      disconnect();
+    },
     switchToDiana: () => switchChain({ chainId: DIANA_CHAIN_ID }),
   };
 }
